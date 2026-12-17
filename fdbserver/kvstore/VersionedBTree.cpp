@@ -7463,6 +7463,7 @@ private:
 		commitState->batch.newOldestVersion = self->m_newOldestVersion;
 
 		// Wait for the latest commit to be finished.
+		ScopeExit cancelPreviousCommit([&previousCommit]() { previousCommit.cancel(); });
 		co_await previousCommit;
 
 		// If the write version has not advanced then there can be no changes pending.
